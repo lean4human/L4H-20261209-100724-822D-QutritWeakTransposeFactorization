@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The channel $\\Upsilon$ is complex-linear, completely positive, trace-preserving and unital, so $\\Upsilon(I)=I$.",
+      "id": "unital-qutrit-channel",
+      "lean_fragment": "def qutritUnitalChannel (F : QutritMap) : Prop :=\n  (qutritCompletelyPositive F ∧ ∀ X, (F X).trace = X.trace) ∧ F 1 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The finite family satisfies $\\Upsilon(X)=\\sum_{i\\in S}K_i X K_i^\\dagger$ for all $X$.",
+      "id": "finite-kraus-representation",
+      "lean_fragment": "  ∑ i : S, {\n    toFun X := K i * X * (K i).conjTranspose",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Positivity means preservation of positive semidefiniteness, and complete positivity means that this holds after tensoring with $\\operatorname{id}_{M_n(\\mathbb C)}$ for each positive integer $n$.",
+      "id": "positivity-and-complete-positivity",
+      "lean_fragment": "def qutritPositive (F : QutritMap) : Prop :=\n  ∀ ⦃X : QutritMatrix⦄, X.PosSemidef → (F X).PosSemidef\n\ndef qutritCompletelyPositive (F : QutritMap) : Prop :=\n  ∀ (n : ℕ) ⦃X : Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ⦄,\n    X.PosSemidef → (qutritAmplification F n X).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Transposition and entrywise conjugation use the fixed standard basis of $\\mathbb C^3$.",
+      "id": "channel-transpose",
+      "lean_fragment": "qutritKrausMap (fun i => (K i).transpose)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist a positive complex-linear map $\\mathcal F$ and a completely positive complex-linear map $\\mathcal E$ on $M_3(\\mathbb C)$ satisfying",
+      "id": "filter-order-and-existence",
+      "lean_fragment": "      ∃ P E : QutritMap, qutritPositive P ∧ qutritCompletelyPositive E ∧\n        qutritKrausMap (fun i => (K i).transpose) = P.comp (F.comp E)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equality is required on every $X\\in M_3(\\mathbb C)$.",
+      "id": "universal-map-equality",
+      "lean_fragment": "  ∀ F : QutritMap, qutritUnitalChannel F →\n    ∀ (S : Type) [Fintype S] (K : S → QutritMatrix), F = qutritKrausMap K →\n      ∃ P E : QutritMap, qutritPositive P ∧ qutritCompletelyPositive E ∧\n        qutritKrausMap (fun i => (K i).transpose) = P.comp (F.comp E)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4b9ae08c756fb4fb0b70652535ff7f583d93e09b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks whether every unital qutrit channel factors its channel transpose through itself with a positive postmap and a completely positive premap.",
+      "credit": "Samuel A. Márquez González posed the weak question in arXiv:2609.18803v1, Eq. (48). The fixed TrureTuring problem dossier records the qutrit refutation under PositiveFilterTransposeRefutation.result.",
+      "motivation": "The weak positive/CP factorization is the sufficient input singled out in §VI for extending the paper’s midpoint-feasibility argument beyond qubit channels.",
+      "statement": "Does every unital qutrit channel $\\Upsilon\\colon M_3(\\mathbb C)\\to M_3(\\mathbb C)$ admit the weak transpose factorization in Eq. (48)? For each such $\\Upsilon$ and each finite Kraus family $(K_i)_{i\\in S}$ representing it, ask whether there exist a positive complex-linear map $\\mathcal F$ and a completely positive complex-linear map $\\mathcal E$ on $M_3(\\mathbb C)$ satisfying\n$$\\Upsilon^T=\\mathcal F\\circ\\Upsilon\\circ\\mathcal E,\\qquad \\Upsilon^T(X)=\\sum_{i\\in S} K_i^T X\\overline{K_i}.$$\nThe equality is required on every $X\\in M_3(\\mathbb C)$.",
+      "title": "Márquez González’s weak transpose-factorization question for unital qutrit channels"
+    },
+    "zh": {
+      "contribution": "冻结命题询问每个保持单位矩阵的三能级量子信道是否都能借助正后映射及完全正前映射，将信道转置分解为经过自身的复合。",
+      "credit": "Samuel A. Márquez González 在 arXiv:2609.18803v1 式 (48) 提出弱分解问题。固定的 TrureTuring 题源档案将三维否证归于 PositiveFilterTransposeRefutation.result。",
+      "motivation": "式 (48) 的弱分解是论文第 VI 节为将中点可行性论证推广到高维信道而提出的充分条件。",
+      "statement": "每个保持单位矩阵的三能级量子信道 $\\Upsilon\\colon M_3(\\mathbb C)\\to M_3(\\mathbb C)$ 是否都满足式 (48) 的弱转置分解？对每个这样的 $\\Upsilon$ 及其每组有限 Kraus 表示 $(K_i)_{i\\in S}$，问是否存在 $M_3(\\mathbb C)$ 上的复线性正映射 $\\mathcal F$ 和复线性完全正映射 $\\mathcal E$，使得\n$$\\Upsilon^T=\\mathcal F\\circ\\Upsilon\\circ\\mathcal E,\\qquad \\Upsilon^T(X)=\\sum_{i\\in S} K_i^T X\\overline{K_i}.$$\n等式须对每个 $X\\in M_3(\\mathbb C)$ 成立。",
+      "title": "Márquez González 关于保持单位矩阵的三能级量子信道的弱转置分解问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-100724-822D-QutritWeakTransposeFactorization",
+  "review_scope": {
+    "boundary_cases": "The empty family gives the zero map and cannot represent a unital qutrit channel. At auxiliary dimension zero the matrix algebra is zero and its sole matrix passes the positivity test. All unital CPTP qutrit channels are included, including channels on the boundary.",
+    "correspondence": {
+      "conclusion": "Each admissible channel and family must admit a positive postmap and a completely positive premap whose composition with the channel equals its channel transpose on every matrix.",
+      "correspondence": "The standard matrix units give the tensor-product identification used by the amplification. The identity (Kᵀ)† = overline(K) gives Eq. (16), and equality of linear maps gives the pointwise Eq. (48). Kraus existence and independence validate the explicit family binder.",
+      "definitions": "The domain is the algebra of three-by-three complex matrices. Kraus operators act by conjugation, the channel transpose transposes each Kraus operator in the fixed basis, and complete positivity tests the identity amplification in each size.",
+      "hypotheses": "A complex-linear channel must be completely positive, trace-preserving and unital, and the given finite family must represent it on every matrix.",
+      "reviewer": "site-review-JedAySeuq_etnDvWWfrbPnLSvNt9isaoh86IQzGaKv4",
+      "scope": "Dimension three is the registered specialization of §VI, Eq. (48). The strong invertible-CP problem in Eq. (47) and the quantitative SDP conjecture from Ref. [22] have distinct obligations.",
+      "source_statement": "Samuel A. Márquez González, arXiv:2609.18803v1, §VI, p. 5, Eq. (48), specialized to dimension three and restated in §VII, p. 6. §II.D spans pp. 2–3, with Eq. (15) on p. 2 and Eq. (16) on p. 3."
+    },
+    "dependencies": "The target uses Mathlib's complex matrix algebra, positive-semidefinite matrices, finite sums, linear maps, tensor bases and reindexing. Kraus existence and representation independence justify the relationship to the channel-only wording.",
+    "domains": "All maps are complex-linear endomorphisms of M₃(ℂ). A finite Kraus family is indexed by an arbitrary finite type. Auxiliary systems for complete positivity have natural-number dimensions.",
+    "nonvacuity": "The identity channel and one-element family K = I meet every antecedent. Identity filters witness that instance, and the universal proposition requires such witnesses for every eligible pair.",
+    "preparer": "site-publication-4b9ae08c756fb4fb0b70652535ff7f583d93e09b",
+    "reviewer": "site-review-JedAySeuq_etnDvWWfrbPnLSvNt9isaoh86IQzGaKv4",
+    "source_sha256": "c1d5d636ec10f0094f5419cd77460d15d68d42f9d5dc69b52e413ee7ec7d5cf4",
+    "target_digest": "f31984d60f3542bbcd2b7494b92e81f162e60a7f19cc861dac8fa4edc9a48abd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Samuel A. Márquez González"
+    ],
+    "locator": "§VI, p. 5, Eq. (48), restricted to dimension three. §II.D, p. 2, Eqs. (15)–(16) define channel transposition.",
+    "path": "README.md",
+    "prior_credit": "Márquez González posed the weak factorization for unital qudit channels in Eq. (48). TrureTuring issue #13926 specializes it to dimension three. The TrureTuring declaration PositiveFilterTransposeRefutation.result gives a counterexample using a unital qutrit channel and its twelve-matrix Kraus family.",
+    "revision": "4b9ae08c756fb4fb0b70652535ff7f583d93e09b",
+    "sha256": "c1d5d636ec10f0094f5419cd77460d15d68d42f9d5dc69b52e413ee7ec7d5cf4"
+  },
+  "source_digest": "c1d5d636ec10f0094f5419cd77460d15d68d42f9d5dc69b52e413ee7ec7d5cf4",
+  "sources": {
+    "README.md": {
+      "sha256": "c1d5d636ec10f0094f5419cd77460d15d68d42f9d5dc69b52e413ee7ec7d5cf4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Order\nimport Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.LinearAlgebra.Matrix.Trace\nimport Mathlib.LinearAlgebra.TensorProduct.Basis\n\nopen scoped BigOperators ComplexOrder Matrix\n\nabbrev QutritMatrix := Matrix (Fin 3) (Fin 3) ℂ\nabbrev QutritMap := QutritMatrix →ₗ[ℂ] QutritMatrix\n\n/-- The map obtained from a finite Kraus family. -/\nnoncomputable def qutritKrausMap {S : Type} [Fintype S] (K : S → QutritMatrix) :\n    QutritMap :=\n  ∑ i : S, {\n    toFun X := K i * X * (K i).conjTranspose\n    map_add' X Y := by rw [Matrix.mul_add, Matrix.add_mul]\n    map_smul' c X := by rw [RingHom.id_apply, Matrix.mul_smul, Matrix.smul_mul]\n  }\n\n/-- The amplification by the identity on an auxiliary matrix algebra of dimension `n`. -/\nnoncomputable def qutritAmplification (F : QutritMap) (n : ℕ) :\n    Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ →ₗ[ℂ]\n      Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ :=\n  let basis := (Matrix.stdBasis ℂ (Fin 3) (Fin 3)).tensorProduct\n    (Matrix.stdBasis ℂ (Fin n) (Fin n))\n  let tensorMatrix := LinearMap.toMatrix basis basis\n    (TensorProduct.map F (LinearMap.id :\n      Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ))\n  let reindex := Equiv.prodProdProdComm (Fin 3) (Fin 3) (Fin n) (Fin n)\n  let matrixBasis := Matrix.stdBasis ℂ (Fin 3 × Fin n) (Fin 3 × Fin n)\n  Matrix.toLin matrixBasis matrixBasis (Matrix.reindex reindex reindex tensorMatrix)\n\ndef qutritPositive (F : QutritMap) : Prop :=\n  ∀ ⦃X : QutritMatrix⦄, X.PosSemidef → (F X).PosSemidef\n\ndef qutritCompletelyPositive (F : QutritMap) : Prop :=\n  ∀ (n : ℕ) ⦃X : Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ⦄,\n    X.PosSemidef → (qutritAmplification F n X).PosSemidef\n\ndef qutritUnitalChannel (F : QutritMap) : Prop :=\n  (qutritCompletelyPositive F ∧ ∀ X, (F X).trace = X.trace) ∧ F 1 = 1\n\n/-- The universal weak transpose factorization in dimension three, Eq. (48). -/\ndef wishpool_target_prop : Prop :=\n  ∀ F : QutritMap, qutritUnitalChannel F →\n    ∀ (S : Type) [Fintype S] (K : S → QutritMatrix), F = qutritKrausMap K →\n      ∃ P E : QutritMap, qutritPositive P ∧ qutritCompletelyPositive E ∧\n        qutritKrausMap (fun i => (K i).transpose) = P.comp (F.comp E)\n",
+    "state": "preparing",
+    "target_digest": "f31984d60f3542bbcd2b7494b92e81f162e60a7f19cc861dac8fa4edc9a48abd"
+  },
+  "target_id": "proposition"
+}

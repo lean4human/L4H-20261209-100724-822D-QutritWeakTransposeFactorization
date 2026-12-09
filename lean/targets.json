@@ -24,6 +24,30 @@
           "value": "三维是超过量子比特的最小维数。该分解是论文把中点放置可行性证明中的信道转置步骤推广到更高维时所用的条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty family gives the zero map and cannot represent a unital qutrit channel. At auxiliary dimension zero the matrix algebra is zero and its sole matrix passes the positivity test. All unital CPTP qutrit channels are included, including channels on the boundary.",
+        "correspondence": {
+          "conclusion": "Each admissible channel and family must admit a positive postmap and a completely positive premap whose composition with the channel equals its channel transpose on every matrix.",
+          "correspondence": "The standard matrix units give the tensor-product identification used by the amplification. The identity (Kᵀ)† = overline(K) gives Eq. (16), and equality of linear maps gives the pointwise Eq. (48). Kraus existence and independence validate the explicit family binder.",
+          "definitions": "The domain is the algebra of three-by-three complex matrices. Kraus operators act by conjugation, the channel transpose transposes each Kraus operator in the fixed basis, and complete positivity tests the identity amplification in each size.",
+          "hypotheses": "A complex-linear channel must be completely positive, trace-preserving and unital, and the given finite family must represent it on every matrix.",
+          "reviewer": "site-review-JedAySeuq_etnDvWWfrbPnLSvNt9isaoh86IQzGaKv4",
+          "scope": "Dimension three is the registered specialization of §VI, Eq. (48). The strong invertible-CP problem in Eq. (47) and the quantitative SDP conjecture from Ref. [22] have distinct obligations.",
+          "source_statement": "Samuel A. Márquez González, arXiv:2609.18803v1, §VI, p. 5, Eq. (48), specialized to dimension three and restated in §VII, p. 6. §II.D spans pp. 2–3, with Eq. (15) on p. 2 and Eq. (16) on p. 3."
+        },
+        "dependencies": "The target uses Mathlib's complex matrix algebra, positive-semidefinite matrices, finite sums, linear maps, tensor bases and reindexing. Kraus existence and representation independence justify the relationship to the channel-only wording.",
+        "domains": "All maps are complex-linear endomorphisms of M₃(ℂ). A finite Kraus family is indexed by an arbitrary finite type. Auxiliary systems for complete positivity have natural-number dimensions.",
+        "evidence": {
+          "audit_sha256": "f85a8f17af2b4a48dac5ab7e19fb9c4f2c70ef0c0d733bd532331ad78b0bedf5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "91f534eb97351d854801908e58794700a90ef71fd8bc51f7966f07aa1e5c0c24"
+        },
+        "nonvacuity": "The identity channel and one-element family K = I meet every antecedent. Identity filters witness that instance, and the universal proposition requires such witnesses for every eligible pair.",
+        "preparer": "site-publication-4b9ae08c756fb4fb0b70652535ff7f583d93e09b",
+        "reviewer": "site-review-JedAySeuq_etnDvWWfrbPnLSvNt9isaoh86IQzGaKv4",
+        "source_sha256": "c1d5d636ec10f0094f5419cd77460d15d68d42f9d5dc69b52e413ee7ec7d5cf4",
+        "target_digest": "f31984d60f3542bbcd2b7494b92e81f162e60a7f19cc861dac8fa4edc9a48abd"
+      },
       "source": {
         "authors": [
           "Samuel A. Márquez González"
@@ -34,7 +58,7 @@
         "revision": "4b9ae08c756fb4fb0b70652535ff7f583d93e09b",
         "sha256": "c1d5d636ec10f0094f5419cd77460d15d68d42f9d5dc69b52e413ee7ec7d5cf4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f31984d60f3542bbcd2b7494b92e81f162e60a7f19cc861dac8fa4edc9a48abd"
     }
   }

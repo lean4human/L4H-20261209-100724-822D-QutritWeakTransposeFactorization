@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The hypothesis includes the boundary of the channel set. A unital channel with singular output on a rank-one input still belongs to the domain.",
+      "clause": "unital-qutrit-channel",
+      "conclusion": "Every admissible qutrit channel enters the subsequent Kraus-family quantifier and factorization requirement.",
+      "definitions": "QutritMatrix uses Fin 3 for both indices over ℂ. QutritMap is ℂ-linear. Trace preservation is evaluated on all matrices, and matrix 1 is the identity.",
+      "dependencies": "The target uses Mathlib complex linear maps, square matrices, identity matrices, trace and the separate amplification definition for complete positivity.",
+      "hypotheses": "The conjunction encodes complete positivity, trace preservation and preservation of the identity. It admits every channel with those three properties.",
+      "nonvacuity": "The identity map with its singleton family containing I is a unital, trace-preserving, completely positive channel in the target domain.",
+      "quantifiers": "The target starts with every complex-linear endomorphism F of the three-by-three matrix algebra and guards it by qutritUnitalChannel.",
+      "scope_and_credit": "The channel convention comes from Márquez González’s §II.A and §II.C. The three-by-three algebra specializes the unital qudit question in §VI.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty index type gives the zero map, which cannot represent an admitted channel because I is nonzero. Repeated or zero Kraus terms are allowed.",
+      "clause": "finite-kraus-representation",
+      "conclusion": "Once the representation equality holds, the same K determines the transposed Kraus sum in the factorization obligation.",
+      "definitions": "Each summand is the linear map X ↦ Kᵢ X Kᵢ† and the target sums these maps over all indices. The two linearity proofs preserve the same pointwise formula.",
+      "dependencies": "Mathlib finite sums and conjugate transpose implement Eq. (15). The finite-dimensional Choi or Kraus representation theorem explains why no channel is lost by quantifying over finite families.",
+      "hypotheses": "The premise F = qutritKrausMap K requires the family to represent the same channel on the entire matrix algebra.",
+      "nonvacuity": "Finite-dimensional complete positivity yields a finite Kraus representation. In particular, the singleton family K = I represents the identity map.",
+      "quantifiers": "Every finite index type S and every family K on it are allowed. Any finite family can also be reindexed by Fin m for its cardinality m.",
+      "scope_and_credit": "Márquez González adopts the Kraus representation in §II.D, Eq. (15), on p. 2. The frozen target makes the representation witness explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean includes n = 0, for which the amplified matrix space is zero and its sole matrix is positive semidefinite. The n = 1 case gives the ordinary positivity test.",
+      "clause": "positivity-and-complete-positivity",
+      "conclusion": "The output of P is positive semidefinite on each positive-semidefinite input. Each amplification of E has the same preservation property.",
+      "definitions": "qutritAmplification tensors F with the identity using the two matrix-unit bases. Reindexing sends ((a,b),(c,d)) to ((a,c),(b,d)), which gives the product index on rows and columns.",
+      "dependencies": "Mathlib supplies PosSemidef, TensorProduct.map, standard matrix bases, linear-map matrix coordinates and the product-index equivalence.",
+      "hypotheses": "Each implication assumes positive semidefiniteness of the input. The maps are already complex-linear, and E has the stronger of the two positivity obligations.",
+      "nonvacuity": "The auxiliary dimension n = 1 already includes every positive-semidefinite qutrit matrix, and identity maps pass all amplification tests.",
+      "quantifiers": "Positivity ranges over every qutrit matrix with a positive-semidefinite hypothesis. Complete positivity applies this test for every auxiliary dimension and every amplified input.",
+      "scope_and_credit": "The definitions implement the positivity conditions in Márquez González’s §II.B and §II.D, as used for the two witnesses in Eq. (48).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conjugation identity holds for all complex entries and for singular Kraus operators. The basis is fixed once for the whole map equality.",
+      "clause": "channel-transpose",
+      "conclusion": "The left side of the factorization equality is the basis-dependent channel transpose of the represented map.",
+      "definitions": "The right factor in each transposed Kraus term is (Kᵢᵀ)† = overline(Kᵢ). Together with Kᵢᵀ on the left this is the channel transpose in Eq. (16).",
+      "dependencies": "The correspondence uses Mathlib’s matrix transpose and conjugate transpose, the Kraus sum and the Kraus-representation independence stated immediately after Eq. (16).",
+      "hypotheses": "The guard identifies the original Kraus map with the given channel. Applying its Hilbert–Schmidt adjoint between input and output matrix transpositions gives the same transposed Kraus map for any such family.",
+      "nonvacuity": "The transpose of the identity channel is the identity channel, as seen directly from its singleton Kraus family. Every admissible channel has at least one finite family.",
+      "quantifiers": "For each valid finite Kraus family, every Kraus operator is transposed in the same fixed standard basis before summing the associated linear maps.",
+      "scope_and_credit": "Márquez González gives Eq. (15) at the bottom of p. 2 and Eq. (16) with basis and representation conventions in §II.D on p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Noninvertible or rank-deficient filters remain admissible witnesses under the weak condition. The stronger Eq. (47) has separate invertibility requirements.",
+      "clause": "filter-order-and-existence",
+      "conclusion": "The target asserts equality of the transposed channel and the composition P ∘ F ∘ E as linear maps on the whole matrix algebra.",
+      "definitions": "Lean P models the paper’s positive postmap and E its completely positive premap. Function composition evaluates E first, the channel F second and P last.",
+      "dependencies": "The target uses qutritPositive, qutritCompletelyPositive, the transposed finite Kraus map and Mathlib LinearMap.comp.",
+      "hypotheses": "The witnesses must satisfy their specified positivity requirements. The target allows the full class of such maps, including noninvertible and non-trace-preserving filters.",
+      "nonvacuity": "For the identity channel, choosing both filters to be the identity satisfies the equality and both positivity predicates. Each instance still requires actual choices of P and E.",
+      "quantifiers": "The two filters may be chosen for each admitted channel and finite Kraus family. Both are existentially quantified over complex-linear qutrit endomorphisms.",
+      "scope_and_credit": "Márquez González poses the weak positive/CP condition in §VI, Eq. (48). TrureTuring’s PositiveFilterTransposeRefutation.result supplies the reported qutrit counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes zero, non-Hermitian matrices and matrices outside the positive cone. The separate positivity implications retain their positive-semidefinite domains.",
+      "clause": "universal-map-equality",
+      "conclusion": "The registered proposition is the affirmative universal assertion. A single admitted channel and family for which no filter pair works proves its negation.",
+      "definitions": "The global equality is equivalent by linear-map extensionality to equality at each matrix X. The source transpose is independent of the chosen family.",
+      "dependencies": "Linear-map extensionality implements global equality, and finite Kraus existence and independence identify the family formulation with the channel formulation.",
+      "hypotheses": "The full antecedent requires a unital CPTP qutrit channel and a family representing it exactly. The pointwise factorization introduces no restriction on the matrix input.",
+      "nonvacuity": "There are actual admissible channel and family pairs, including the identity example. The TrureTuring dossier also specifies a twelve-term family for its measure-and-prepare channel.",
+      "quantifiers": "Universal channel and family binders lie outside the existential filter binders. The resulting linear-map equality quantifies pointwise over every complex qutrit matrix.",
+      "scope_and_credit": "The registered range is dimension three within Márquez González’s Eq. (48), restated in §VII. TrureTuring’s result addresses that range through a counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "91f534eb97351d854801908e58794700a90ef71fd8bc51f7966f07aa1e5c0c24",
+  "repository": "lean4human/L4H-20261209-100724-822D-QutritWeakTransposeFactorization",
+  "reviewer_operation": "site-review-JedAySeuq_etnDvWWfrbPnLSvNt9isaoh86IQzGaKv4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section VI, Eq. (48), on p. 5 of arXiv:2609.18803v1 asks for the transpose factorization through a unital qudit channel with a positive postmap and a completely positive premap. This registry fixes d = 3, preserving all channel hypotheses and the order and domain of the two filters. The Kraus representation in Eq. (15), p. 2, and the channel transpose in Eq. (16), p. 3, justify the explicit finite family binder and the transposed Kraus sum. Finite Kraus existence and representation independence make this binder equivalent to the basis-fixed channel formulation. Equality of linear maps imposes Eq. (48) on every input. The auxiliary zero-dimensional case is automatic. The frozen README cites p. 2 for both equations. The precise definition location is §II.D, pp. 2–3.",
+  "source_digest": "c1d5d636ec10f0094f5419cd77460d15d68d42f9d5dc69b52e413ee7ec7d5cf4",
+  "target_id": "proposition"
+}
