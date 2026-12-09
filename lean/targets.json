@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-100724-822D-QutritWeakTransposeFactorization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every unital qutrit channel $\\Upsilon\\colon M_3(\\mathbb C)\\to M_3(\\mathbb C)$ admit the weak transpose factorization in Eq. (48)? For each such $\\Upsilon$ and each finite Kraus family $(K_i)_{i\\in S}$ representing it, ask whether there exist a positive complex-linear map $\\mathcal F$ and a completely positive complex-linear map $\\mathcal E$ on $M_3(\\mathbb C)$ satisfying\n$$\\Upsilon^T=\\mathcal F\\circ\\Upsilon\\circ\\mathcal E,\\qquad \\Upsilon^T(X)=\\sum_{i\\in S} K_i^T X\\overline{K_i}.$$\nThe equality is required on every $X\\in M_3(\\mathbb C)$.",
+          "title": "Márquez González’s weak transpose-factorization question for unital qutrit channels",
+          "value": "Dimension three is the first dimension beyond qubits. The factorization is the condition used to transfer the channel-transpose step of the midpoint-feasibility proof to higher dimensions."
+        },
+        "zh": {
+          "statement": "每个保持单位矩阵的三能级量子信道 $\\Upsilon\\colon M_3(\\mathbb C)\\to M_3(\\mathbb C)$ 是否都满足式 (48) 的弱转置分解？对每个这样的 $\\Upsilon$ 及其每组有限 Kraus 表示 $(K_i)_{i\\in S}$，问是否存在 $M_3(\\mathbb C)$ 上的复线性正映射 $\\mathcal F$ 和复线性完全正映射 $\\mathcal E$，使得\n$$\\Upsilon^T=\\mathcal F\\circ\\Upsilon\\circ\\mathcal E,\\qquad \\Upsilon^T(X)=\\sum_{i\\in S} K_i^T X\\overline{K_i}.$$\n等式须对每个 $X\\in M_3(\\mathbb C)$ 成立。",
+          "title": "Márquez González 关于保持单位矩阵的三能级量子信道的弱转置分解问题",
+          "value": "三维是超过量子比特的最小维数。该分解是论文把中点放置可行性证明中的信道转置步骤推广到更高维时所用的条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Samuel A. Márquez González"
+        ],
+        "locator": "§VI, p. 5, Eq. (48), restricted to dimension three. §II.D, p. 2, Eqs. (15)–(16) define channel transposition.",
+        "path": "README.md",
+        "prior_credit": "Márquez González posed the weak factorization for unital qudit channels in Eq. (48). TrureTuring issue #13926 specializes it to dimension three. The TrureTuring declaration PositiveFilterTransposeRefutation.result gives a counterexample using a unital qutrit channel and its twelve-matrix Kraus family.",
+        "revision": "4b9ae08c756fb4fb0b70652535ff7f583d93e09b",
+        "sha256": "c1d5d636ec10f0094f5419cd77460d15d68d42f9d5dc69b52e413ee7ec7d5cf4"
+      },
+      "state": "preparing",
+      "target_digest": "f31984d60f3542bbcd2b7494b92e81f162e60a7f19cc861dac8fa4edc9a48abd"
+    }
+  }
 }
